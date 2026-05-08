@@ -1,0 +1,21 @@
+[project]
+name = "hotate"
+version = "0.1.0"
+description = "Slack bot that posts random restaurants to #660_局ご飯 every Friday."
+requires-python = ">=3.12"
+dependencies = [
+    "slack_sdk>=3.27",
+    "requests>=2.32",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["src*"]
