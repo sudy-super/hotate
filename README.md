@@ -45,12 +45,12 @@ npx wrangler deploy
 
 ```bash
 npx wrangler secret put SLACK_SIGNING_SECRET   # Slack App > Basic Information > Signing Secret
-npx wrangler secret put GITHUB_TOKEN           # GitHub fine-grained PAT (Actions: read+write)
+npx wrangler secret put GITHUB_TOKEN           # GitHub fine-grained PAT (Contents: Read and write)
 npx wrangler secret put GITHUB_OWNER
 npx wrangler secret put GITHUB_REPO
 ```
 
-GitHub PAT は <https://github.com/settings/personal-access-tokens/new> から fine-grained PAT を発行。`hotate` リポジトリのみへのアクセス、`Actions: Read and write` を付与。
+GitHub PAT は <https://github.com/settings/personal-access-tokens/new> から fine-grained PAT を発行。`hotate` リポジトリのみへのアクセス、`Contents: Read and write` を付与 (`repository_dispatch` API の要件)。
 
 ### 動作確認
 
