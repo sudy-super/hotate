@@ -4,8 +4,6 @@ from dataclasses import dataclass
 
 from slack_sdk import WebClient
 
-FOOTER = "※営業時間は Google Maps 情報ベースです。訪問前に公式情報も確認してください。"
-
 
 @dataclass(frozen=True)
 class PostItem:
@@ -34,13 +32,6 @@ def build_blocks(items: list[PostItem]) -> list[dict]:
                 "text": {"type": "mrkdwn", "text": "\n".join(lines)},
             }
         )
-    blocks.append({"type": "divider"})
-    blocks.append(
-        {
-            "type": "context",
-            "elements": [{"type": "mrkdwn", "text": FOOTER}],
-        }
-    )
     return blocks
 
 

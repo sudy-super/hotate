@@ -84,7 +84,7 @@ def test_build_blocks_has_header_and_items():
     section_texts = [b["text"]["text"] for b in blocks if b["type"] == "section"]
     assert any("店A" in t and "11:30〜23:30" in t for t in section_texts)
     assert any("店B" in t for t in section_texts)
-    assert blocks[-1]["type"] == "context"
+    assert all(b["type"] != "context" for b in blocks)
 
 
 def test_build_fallback_text():
