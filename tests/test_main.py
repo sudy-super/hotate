@@ -3,9 +3,11 @@ from __future__ import annotations
 import random
 from pathlib import Path
 
+from unittest.mock import patch
+
 from src.main import pick
 from src.places import _format_today_hours
-from src.slack import PostItem, build_blocks, build_fallback_text
+from src.slack import PostItem, build_blocks, build_fallback_text, post
 from src.stores import Store, load_stores
 
 
@@ -90,3 +92,24 @@ def test_build_fallback_text():
     text = build_fallback_text(items)
     assert "店A" in text
     assert "11:30〜23:30" in text
+
+
+def test_post_uses_postMessage_when_not_ephemeral():
+    items = [PostItem(name="店A", hours="11:30〜23:30", genre="", area="")]
+    with patch("src.slack.WebClient") as MockClient:
+        client = MockClient.return_value
+        post("xoxb-test", "C123", items)
+        client.chat_postMessage.assert_called_once()
+        client.chat_postEphemeral.assert_not_called()
+
+
+def test_post_uses_postEphemeral_when_user_given():
+    items = [PostItem(name="店A", hours="11:30〜23:30", genre="", area="")]
+    with patch("src.slack.WebClient") as MockClient:
+        client = MockClient.return_value
+        post("xoxb-test", "C123", items, ephemeral_user="U999")
+        client.chat_postEphemeral.assert_called_once()
+        kwargs = client.chat_postEphemeral.call_args.kwargs
+        assert kwargs["channel"] == "C123"
+        assert kwargs["user"] == "U999"
+        client.chat_postMessage.assert_not_called()

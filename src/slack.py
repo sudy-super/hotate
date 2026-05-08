@@ -51,10 +51,18 @@ def build_fallback_text(items: list[PostItem]) -> str:
     return "\n".join(lines)
 
 
-def post(token: str, channel: str, items: list[PostItem]) -> None:
+def post(
+    token: str,
+    channel: str,
+    items: list[PostItem],
+    ephemeral_user: str | None = None,
+) -> None:
     client = WebClient(token=token)
-    client.chat_postMessage(
-        channel=channel,
-        text=build_fallback_text(items),
-        blocks=build_blocks(items),
-    )
+    text = build_fallback_text(items)
+    blocks = build_blocks(items)
+    if ephemeral_user:
+        client.chat_postEphemeral(
+            channel=channel, user=ephemeral_user, text=text, blocks=blocks
+        )
+    else:
+        client.chat_postMessage(channel=channel, text=text, blocks=blocks)

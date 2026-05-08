@@ -33,6 +33,15 @@ def main() -> None:
     slack_channel = _require_env("SLACK_CHANNEL_ID")
     places_key = _require_env("GOOGLE_PLACES_API_KEY")
 
+    mode = (os.environ.get("POST_MODE") or "channel").strip().lower()
+    target_user = (os.environ.get("SLACK_TARGET_USER_ID") or "").strip() or None
+    if mode not in {"channel", "ephemeral"}:
+        print(f"[main] invalid POST_MODE: {mode}", file=sys.stderr)
+        sys.exit(1)
+    if mode == "ephemeral" and not target_user:
+        print("[main] POST_MODE=ephemeral requires SLACK_TARGET_USER_ID", file=sys.stderr)
+        sys.exit(1)
+
     csv_path = os.environ.get("STORES_CSV") or str(DEFAULT_CSV)
     stores = load_stores(csv_path)
     if not stores:
@@ -40,15 +49,15 @@ def main() -> None:
         sys.exit(1)
 
     selected = pick(stores, PICK_COUNT)
-    print(f"[main] picked {len(selected)} of {len(stores)} stores")
+    print(f"[main] picked {len(selected)} of {len(stores)} stores (mode={mode})")
 
     items: list[PostItem] = []
     for s in selected:
         hours = fetch_today_opening_hours(s.place_id, places_key)
         items.append(PostItem(name=s.name, hours=hours, genre=s.genre, area=s.area))
 
-    post(slack_token, slack_channel, items)
-    print(f"[main] posted to {slack_channel}")
+    post(slack_token, slack_channel, items, ephemeral_user=target_user if mode == "ephemeral" else None)
+    print(f"[main] posted to {slack_channel} (mode={mode})")
 
 
 if __name__ == "__main__":

@@ -5,6 +5,8 @@ on:
     # 金曜 20:30 JST = 金曜 11:30 UTC
     - cron: "30 11 * * 5"
   workflow_dispatch:
+  repository_dispatch:
+    types: [hotate-post]
 
 jobs:
   post:
@@ -24,6 +26,9 @@ jobs:
       - name: Post to Slack
         env:
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
-          SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
+          # Slash command 経由なら client_payload のチャンネルを優先、cron は secret を使用
+          SLACK_CHANNEL_ID: ${{ github.event.client_payload.channel_id || secrets.SLACK_CHANNEL_ID }}
+          SLACK_TARGET_USER_ID: ${{ github.event.client_payload.user_id }}
+          POST_MODE: ${{ github.event.client_payload.mode || 'channel' }}
           GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
         run: python -m src.main

@@ -28,6 +28,25 @@
 - [ ] Actions タブから `workflow_dispatch` で手動投稿テスト
 - [ ] 翌週金曜 20:30 (JST)に自動投稿されることを確認
 
+## Slash Command 追加 (`/hotate`, `/hotatest`)
+
+- [x] slack.py に ephemeral 投稿サポートを追加 (`chat.postEphemeral`)
+- [x] main.py に `POST_MODE` / `SLACK_TARGET_USER_ID` を追加
+- [x] workflow に `repository_dispatch` トリガを追加
+- [x] Cloudflare Worker (`worker/`)を作成 — 署名検証 + 即時 200 + dispatch 発火
+- [x] テスト追加 (postMessage / postEphemeral 経路)、pytest 11 件パス
+- [x] README にデプロイ手順を追記
+
+### Slash Command 用 ユーザー操作
+
+- [ ] `cd worker && npm install && npx wrangler login && npx wrangler deploy`
+- [ ] Worker URL を控える
+- [ ] `wrangler secret put` で SLACK_SIGNING_SECRET / GITHUB_TOKEN / GITHUB_OWNER / GITHUB_REPO を設定
+- [ ] GitHub fine-grained PAT 発行 (`Actions: Read and write` on `hotate`)
+- [ ] Slack App に `/hotate` `/hotatest` を Slash Command として登録
+- [ ] App を Reinstall
+- [ ] `#660_局ご飯` で `/hotate` `/hotatest` を叩いて動作確認
+
 ## レビュー
 
 ### 実装した内容
