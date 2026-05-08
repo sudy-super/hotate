@@ -19,7 +19,7 @@ def build_blocks(items: list[PostItem]) -> list[dict]:
     blocks: list[dict] = [
         {
             "type": "header",
-            "text": {"type": "plain_text", "text": "🍽️ 今週のランダム候補 5選", "emoji": True},
+            "text": {"type": "plain_text", "text": "🍽️ 今週の局ご飯場所候補 5選", "emoji": True},
         },
         {"type": "divider"},
     ]
@@ -45,7 +45,7 @@ def build_blocks(items: list[PostItem]) -> list[dict]:
 
 
 def build_fallback_text(items: list[PostItem]) -> str:
-    lines = ["🍽️ 今週のランダム候補 5選"]
+    lines = ["🍽️ 今週の局ご飯場所候補 5選"]
     for i, it in enumerate(items, 1):
         lines.append(f"{i}. {it.name} ({it.hours})")
     return "\n".join(lines)
